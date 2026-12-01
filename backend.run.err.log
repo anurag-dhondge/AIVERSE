@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "C:\Blur_image_project (final updated)\Blur_image_project\app.py", line 19, in <module>
+    from processing.detection import detect_objects
+  File "C:\Blur_image_project (final updated)\Blur_image_project\processing\detection.py", line 4, in <module>
+    from ultralytics import YOLO
+  File "C:\Blur_image_project (final updated)\Blur_image_project\.venv\lib\site-packages\ultralytics\__init__.py", line 13, in <module>
+    from ultralytics.utils import ASSETS, SETTINGS
+  File "C:\Blur_image_project (final updated)\Blur_image_project\.venv\lib\site-packages\ultralytics\utils\__init__.py", line 957, in <module>
+    USER_CONFIG_DIR = get_user_config_dir()  # Ultralytics settings dir
+  File "C:\Blur_image_project (final updated)\Blur_image_project\.venv\lib\site-packages\ultralytics\utils\__init__.py", line 924, in get_user_config_dir
+    p.mkdir(parents=True, exist_ok=True)
+  File "C:\Users\acer\AppData\Local\Programs\Python\Python310\lib\pathlib.py", line 1175, in mkdir
+    self._accessor.mkdir(self, mode)
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\acer\\AppData\\Roaming\\Ultralytics'

@@ -1,811 +1,721 @@
-# 🚀 AIVERSE — AI-Powered Image Intelligence Platform
+# AIVERSE — AI-Powered Image Intelligence Platform
 
-*🚧 Under Development*
-
-**One Platform • Infinite AI Possibilities**
-
-A unified full-stack Computer Vision, Generative AI, and Intelligent Surveillance platform integrating 10 specialized systems into a single interactive dashboard.
-
-[![Python 3.10](https://img.shields.io/badge/Python-3.10-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![Next.js 16](https://img.shields.io/badge/Next.js-16%20(React%2019)-000000?logo=nextdotjs&logoColor=white)](https://nextjs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-Enabled-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Tailwind CSS v4](https://img.shields.io/badge/Tailwind%20CSS-v4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![Flask](https://img.shields.io/badge/Flask-Backend%20API-000000?logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
-[![YOLOv8](https://img.shields.io/badge/YOLOv8-Computer%20Vision-00FFFF?logo=yolo&logoColor=black)](https://github.com/ultralytics/ultralytics)
-[![Diffusers](https://img.shields.io/badge/GenAI-Stable%20Diffusion%20%2B%20ControlNet-FF6F00?logo=huggingface&logoColor=white)](https://huggingface.co/docs/diffusers/)
+> A full-stack web application combining **image restoration**, **object detection**, **image recognition**, **enhancement**, and **generative AI** (text-to-image, image-to-image, sketch-to-image) — all through a single, clean dashboard.
 
 ---
 
-## 📌 Overview
+## Table of Contents
 
-**AIVERSE (One Platform, Infinite Possibilities)** is an AI-powered image intelligence platform that combines classical image processing, deep learning, computer vision, generative AI, and intelligent surveillance.
-
-The platform provides an integrated environment for:
-
-- Restoring blurred and degraded images.
-- Enhancing image quality, contrast and sharpness.
-- Detecting and recognizing objects.
-- Generating image quality evaluation reports.
-- Creating images from text prompts and sketches.
-- Counting objects through webcam and uploaded videos.
-- Identifying suspicious objects and generating alerts.
-- Monitoring security, traffic and retail environments.
-- Comparing original and processed images through visual differences.
-- Managing generated and processed outputs.
-
-The application follows a full-stack architecture with a **Next.js frontend and Flask-based Python backend**.
-
----
-
-## 📑 Table of Contents
-
-1. [Core Capabilities – 10 Systems](#-core-capabilities--10-systems)
-2. [Architecture & Pipelines](#-architecture--pipelines)
-3. [Technology Stack](#-technology-stack)
-4. [Project Structure](#-project-structure)
-5. [Prerequisites](#-prerequisites)
-6. [Installation](#-installation)
-7. [Running the Application](#-running-the-application)
-8. [API Endpoints](#-api-endpoints)
-9. [Environment Variables](#-environment-variables)
-10. [Troubleshooting](#-troubleshooting)
-11. [Team & Credits](#-team--credits)
+1. [Project Overview](#1-project-overview)
+2. [Feature Breakdown](#2-feature-breakdown)
+3. [Architecture](#3-architecture)
+4. [Tech Stack](#4-tech-stack)
+5. [Directory Structure](#5-directory-structure)
+6. [Prerequisites](#6-prerequisites)
+7. [Installation — Step by Step](#7-installation--step-by-step)
+   - [Step 1 – Clone the Repository](#step-1--clone-the-repository)
+   - [Step 2 – Create the Conda Environment](#step-2--create-the-conda-environment)
+   - [Step 3 – Activate the Environment](#step-3--activate-the-environment)
+   - [Step 4 – Install Python Dependencies](#step-4--install-python-dependencies)
+   - [Step 5 – Set Up Environment Variables](#step-5--set-up-environment-variables)
+   - [Step 6 – Install Frontend Dependencies](#step-6--install-frontend-dependencies)
+8. [Starting the Application](#8-starting-the-application)
+   - [Option A – One-command (Windows PowerShell)](#option-a--one-command-windows-powershell)
+   - [Option B – Manual (two terminals)](#option-b--manual-two-terminals)
+9. [API Reference](#9-api-reference)
+10. [Configuration](#10-configuration)
+11. [Supported File Formats](#11-supported-file-formats)
+12. [Processing Pipeline Details](#12-processing-pipeline-details)
+13. [Generative AI Details](#13-generative-ai-details)
+14. [Troubleshooting](#14-troubleshooting)
+15. [Environment Variables Reference](#15-environment-variables-reference)
 
 ---
 
-# ✨ Core Capabilities & 10 Systems
+## 1. Project Overview
 
-## 1. Image Restoration System
+AIVERSE is a **full-stack AI image intelligence platform** built as a single-page dashboard. It exposes a Python/Flask backend that runs multiple computer-vision and generative-AI pipelines, proxied through a Next.js 15 frontend.
 
-Restores degraded, blurred and noisy images using traditional image processing and deep learning techniques.
-
-**Pipeline:**
-
-`Blurred Image` → `Image Loading` → `Noise Reduction` → `Blur Estimation` → `Richardson–Lucy Restoration` → `Sharpening` → `CLAHE Enhancement` → `Restored Output`
-
-**Modules:**
-- Image Loading Module – Loads blurred images.
-- Denoising Module – Removes unwanted noise.
-- Blur Detection Module – Estimates blur levels.
-- Restoration Module – Restores image details.
-- Enhancement Module – Improves sharpness and contrast.
-- Output Module – Saves restored images.
-
-**Algorithms & Models:**
-- Richardson–Lucy Deconvolution
-- DeblurGAN-v2
-- Non-Local Means (NLM) Denoising
-- CLAHE
-
-**Datasets:**
-- Custom Blurred Image Dataset
-- Synthetic Noisy Image Samples
-- COCO Dataset
-
-## 2. Image Enhancement System
-
-Improves image visibility, contrast, brightness and sharpness.
-
-**Pipeline:**
-
-`Input Image` → `LAB Color Conversion` → `CLAHE Enhancement` → `Sharpening` → `Enhanced Output`
-
-**Modules:**
-- Color Conversion Module – Converts RGB images into LAB color space.
-- CLAHE Module – Enhances local contrast.
-- Sharpening Module – Improves image clarity.
-- Output Module – Saves enhanced images.
-
-**Algorithms:**
-- CLAHE
-- Unsharp Masking
-
-**Datasets:**
-- Low-Light Image Dataset
-- Noisy Image Samples
-- OpenCV Sample Images
-
-## 3. Object Detection System
-
-Detects and classifies multiple objects in images and videos using deep learning.
-
-**Pipeline:**
-
-`Input Image/Video` → `YOLO Detection` → `Bounding Box Prediction` → `Object Classification` → `Annotated Output`
-
-**Modules:**
-- Input Module – Loads images and videos.
-- YOLO Detection Module – Detects objects.
-- Parsing Module – Extracts detection information.
-- Annotation Module – Draws bounding boxes and labels.
-- Saving Module – Saves annotated outputs.
-
-**Algorithms:**
-- YOLOv8
-- CNN Feature Extraction
-
-**Dataset:**
-- COCO Dataset
-
-## 4. Image Recognition System
-
-Recognizes image categories using CNN-based classification.
-
-**Pipeline:**
-
-`Input Image` → `CNN Feature Extraction` → `Softmax Classification` → `Top-5 Predictions` → `Recognized Output`
-
-**Modules:**
-- Input Module – Loads images.
-- CNN Module – Extracts image features.
-- Classification Module – Predicts image categories.
-- Annotation Module – Displays predictions.
-- Saving Module – Saves recognition results.
-
-**Algorithms:**
-- Convolutional Neural Networks (CNN)
-- Softmax Classification
-
-**Dataset:**
-- ImageNet Dataset
-
-## 5. Smart Report Generation System
-
-Evaluates image quality by comparing original and processed images.
-
-**Pipeline:**
-
-`Original Image + Processed Image` → `PSNR Calculation` → `SSIM Calculation` → `Summary Generation` → `JSON Report Export`
-
-**Modules:**
-- Metric Module – Calculates image quality metrics.
-- Summary Module – Generates evaluation summaries.
-- Report Module – Creates structured reports.
-- Export Module – Exports JSON reports.
-
-**Algorithms & Metrics:**
-- Peak Signal-to-Noise Ratio (PSNR)
-- Structural Similarity Index (SSIM)
-
-**Datasets:**
-- Original and Processed Image Pairs
-- Evaluation Image Dataset
-
-## 6. Sketch-to-Image Generation System
-
-Transforms user-provided sketches into AI-generated images using guided diffusion models.
-
-**Pipeline:**
-
-`Sketch Input` → `Sketch Enhancement` → `ControlNet Guidance` → `Stable Diffusion` → `Generated AI Image`
-
-**Modules:**
-- Sketch Module – Loads sketches.
-- Preprocessing Module – Enhances sketch inputs.
-- ControlNet Module – Guides image generation.
-- Diffusion Module – Generates images.
-- Saving Module – Saves generated images.
-
-**Models & Algorithms:**
-- Stable Diffusion
-- ControlNet
-
-**Datasets:**
-- Sketchy Dataset
-- QuickDraw Dataset
-- Custom Sketch Dataset
-
-## 7. Text-to-Image Generation System
-
-Generates images from natural-language prompts using generative AI.
-
-**Additional Capabilities:**
-- Image-to-Image Transformation
-- Frame-by-Frame Video Restoration
-- Output Vault Management
-- Original and Generated Image Comparison
-- Difference Overlay Visualization
-
-**Pipeline:**
-
-`Text Prompt` → `CLIP Encoding` → `Latent Noise` → `Stable Diffusion` → `Generated AI Image`
-
-**Modules:**
-- Prompt Module – Accepts text prompts.
-- CLIP Encoder Module – Encodes text prompts.
-- Diffusion Module – Generates images.
-- Saving Module – Stores generated images.
-
-**Models & Algorithms:**
-- Stable Diffusion
-- CLIP Text Embeddings
-- Hugging Face Diffusers
-
-**Datasets:**
-- LAION-5B Dataset
-- COCO Captions Dataset
-
-## 8. Object Counting System
-
-Provides real-time and video-based object counting using computer vision.
-
-### A. Webcam Object Counting
-
-**Pipeline:**
-
-`Live Webcam Feed` → `Frame Capture` → `YOLO Detection` → `Object Counting` → `Bounding Box Annotation` → `Live Count Display`
-
-**Modules:**
-- Webcam Module – Captures live webcam frames.
-- Detection Module – Detects objects.
-- Counting Module – Calculates object counts.
-- Annotation Module – Displays bounding boxes.
-- Display Module – Shows live counts.
-
-**Algorithms:**
-- YOLO
-- CNN Feature Extraction
-- Dictionary-Based Counting
-
-**Datasets:**
-- COCO Dataset
-- Open Images Dataset
-
-### B. Uploaded Video Counting
-
-**Pipeline:**
-
-`Upload Video` → `Frame Extraction` → `YOLO Detection` → `Object Counting` → `Frame Annotation` → `Processed Video Output`
-
-**Modules:**
-- Video Loader Module – Loads uploaded videos.
-- Frame Extraction Module – Extracts video frames.
-- Detection Module – Detects objects.
-- Counting Module – Calculates object counts.
-- Video Writer Module – Generates processed videos.
-
-**Algorithms:**
-- YOLO
-- CNN Feature Extraction
-- Dictionary-Based Counting
-
-**Datasets:**
-- MOT Dataset
-- COCO Dataset
-- Traffic Surveillance Videos
-
-## 9. Suspicious Activity Alerts
-
-Analyzes visual inputs to identify potentially suspicious objects or activities and generate alerts.
-
-### A. Webcam Safety Mode
-
-**Pipeline:**
-
-`Live Webcam Feed` → `YOLO Detection` → `Threat Analysis` → `Weapon Detection` → `Alert Generation` → `Live Alert Display`
-
-**Modules:**
-- Webcam Module – Captures live webcam footage.
-- Detection Module – Detects relevant objects.
-- Threat Module – Analyzes potential threats.
-- Alert Module – Generates warnings.
-- Display Module – Displays alerts.
-
-**Algorithms:**
-- YOLO
-- Distance Analysis
-- Intersection over Union (IoU)
-
-**Datasets:**
-- Weapon Detection Dataset
-- COCO Dataset
-- CCTV Surveillance Dataset
-
-### B. Image Alert Scan
-
-**Pipeline:**
-
-`Input Image` → `YOLO Detection` → `Threat Analysis` → `Alert Generation` → `Annotated Alert Output`
-
-**Modules:**
-- Image Loader Module – Loads input images.
-- Detection Module – Detects relevant objects.
-- Threat Module – Analyzes suspicious objects.
-- Alert Module – Generates alerts.
-- Saving Module – Saves annotated images.
-
-**Algorithms:**
-- YOLO
-- Distance Analysis
-- IoU
-
-**Datasets:**
-- Suspicious Activity Image Dataset
-- Weapon Detection Dataset
-
-### C. Uploaded Video Alert Scan
-
-**Pipeline:**
-
-`Upload Video` → `Frame Processing` → `YOLO Detection` → `Action Recognition` → `Threat Analysis` → `Alert Timeline Generation` → `Processed Alert Video`
-
-**Modules:**
-- Video Loader Module – Loads videos.
-- Detection Module – Detects objects and people.
-- Action Recognition Module – Analyzes abnormal actions.
-- Timeline Module – Stores alert history.
-- Video Writer Module – Saves processed videos.
-
-**Algorithms:**
-- YOLO
-- CNN
-- Temporal Analysis
-- IoU
-
-**Datasets:**
-- UCF Crime Dataset
-- CCTV Surveillance Video Dataset
-- Violence Detection Dataset
-
-## 10. Domain-Specific Surveillance System
-
-Provides intelligent monitoring solutions for security, traffic management and retail environments.
-
-### A. Smart Surveillance Image Monitoring
-
-**Pipeline:**
-
-`CCTV Image` → `YOLO Detection` → `Face Detection` → `Person Monitoring` → `Suspicious Activity Analysis` → `Alert Generation` → `Annotated Output`
-
-**Modules:**
-- Image Loader Module – Loads CCTV images.
-- YOLO Detection Module – Detects people and objects.
-- Face Detection Module – Detects human faces.
-- Alert Analysis Module – Analyzes suspicious activities.
-- Annotation Module – Displays detection results.
-- Report Module – Generates surveillance reports.
-
-**Algorithms:**
-- YOLO
-- Haar Cascade / Face Detection
-- Distance Analysis
-- Bounding Box Analysis
-
-**Datasets:**
-- CCTV Surveillance Dataset
-- COCO Dataset
-- Custom Security Footage Dataset
-
-### B. Traffic Surveillance Monitoring
-
-**Pipeline:**
-
-`Traffic Image/Video` → `Vehicle Detection` → `Vehicle Counting` → `Congestion Analysis` → `Traffic Density Estimation` → `Annotated Traffic Output`
-
-**Modules:**
-- Vehicle Detection Module – Detects vehicles.
-- Counting Module – Counts traffic objects.
-- Congestion Module – Analyzes traffic density.
-- Annotation Module – Displays vehicle labels.
-- Report Module – Generates traffic reports.
-
-**Algorithms:**
-- YOLO
-- CNN
-- Congestion Estimation
-- Bounding Box Area Analysis
-
-**Datasets:**
-- Traffic Surveillance Dataset
-- COCO Dataset
-- Highway CCTV Videos
-
-### C. Retail Surveillance Monitoring
-
-**Pipeline:**
-
-`Retail Store Video` → `Customer Detection` → `Product Detection` → `Shelf Monitoring` → `Heatmap Generation` → `Shoplifting Alert Detection` → `Retail Analytics Output`
-
-**Modules:**
-- Customer Detection Module – Detects customers.
-- Product Detection Module – Detects store products.
-- Shelf Monitoring Module – Monitors product shelves.
-- Heatmap Module – Visualizes customer movement.
-- Alert Module – Identifies potentially suspicious activity.
-- Analytics Module – Generates retail insights.
-
-**Algorithms:**
-- YOLO
-- Heatmap Analysis
-- Distance Analysis
-- Shelf Density Analysis
-
-**Datasets:**
-- Retail Store Dataset
-- Shopping Mall Surveillance Dataset
-- COCO Dataset
+The platform works entirely **locally** — no cloud API keys required for core features (only a Hugging Face token is needed for generative diffusion models).
 
 ---
 
-# 🏗️ Architecture & Pipelines
+## 2. Feature Breakdown
 
-AIVERSE follows a modular full-stack architecture that separates frontend interaction, backend processing and AI model execution.
-
-### 1. Frontend Architecture
-
-- Built with Next.js 16 and React 19.
-- TypeScript for type-safe development.
-- Tailwind CSS v4 for responsive styling.
-- Framer Motion for UI animations.
-- Interactive dashboard for accessing all 10 systems.
-
-### 2. Backend Architecture
-
-- Python 3.10 runtime.
-- Flask REST API.
-- Flask-CORS for cross-origin communication.
-- Modular processing and model integration.
-- File upload and output management.
-
-### 3. Vision & Restoration Pipeline
-
-`Input Media` → `Preprocessing` → `Denoising` → `Blur Estimation` → `Restoration` → `Enhancement` → `Quality Evaluation` → `Output`
-
-Includes:
-- Non-Local Means Denoising.
-- Richardson–Lucy Deconvolution.
-- DeblurGAN-v2.
-- CLAHE and Sharpening.
-- PSNR and SSIM evaluation.
-- Difference Overlay Visualization.
-
-### 4. Generative AI Pipeline
-
-`Prompt / Sketch / Reference Image` → `CLIP / ControlNet Conditioning` → `Latent Diffusion Sampling` → `Generated Output` → `Output Vault`
-
-Includes:
-- Stable Diffusion.
-- Hugging Face Diffusers.
-- CLIP Text Embeddings.
-- ControlNet Guidance.
-
-### 5. Real-Time & Asynchronous Processing
-
-AIVERSE supports synchronous processing for immediate operations and asynchronous job orchestration for computationally intensive tasks.
-
-Example job workflow:
-
-`Job Start` → `Job ID Generation` → `Background Processing` → `Job Status Tracking` → `Result Retrieval`
-
-Planned/implemented API patterns:
-
-- `/api/job/start`
-- `/api/job/<id>`
+| Feature | Description | Engine |
+|---|---|---|
+| **Image Restoration** | Deblurs photos using Richardson–Lucy deconvolution with auto PSF selection | OpenCV + custom RL pipeline |
+| **DeblurGAN-v2** | Optional neural deblurring for challenging cases (requires TensorFlow + trained model) | TensorFlow / Keras |
+| **Image Enhancement** | Sharpens, adjusts contrast (CLAHE), and boosts perceived quality | OpenCV |
+| **Object Detection** | Draws bounding boxes with labels and confidence scores | YOLOv8 (Ultralytics) |
+| **Image Recognition** | Returns top-5 class predictions with confidence | YOLOv8-cls (Ultralytics) |
+| **Text-to-Image** | Generates images from natural-language prompts | Stable Diffusion (Diffusers / HuggingFace) |
+| **Image-to-Image** | Transforms an uploaded image guided by a text prompt | Stable Diffusion img2img |
+| **Sketch-to-Image** | Converts hand-drawn sketches into photorealistic images | ControlNet + Stable Diffusion |
+| **Video Restoration** | Frame-by-frame deblurring of video files | OpenCV + RL pipeline |
+| **Output Vault** | Browses all previously processed images | Flask static serving |
+| **Diff Overlay** | Side-by-side heatmap of restoration changes | OpenCV |
 
 ---
 
-# 🧰 Technology Stack
+## 3. Architecture
 
-## Backend
+```
+┌─────────────────────────────────────────────────┐
+│              Browser  :3000                      │
+│         Next.js 15 + React 19 Frontend           │
+│  (Tailwind CSS v4, Lucide React, Framer Motion)  │
+└────────────────┬────────────────────────────────┘
+                 │  HTTP (proxied rewrites)
+                 ▼
+┌─────────────────────────────────────────────────┐
+│            Flask Backend  :8000                  │
+│  ┌─────────┐ ┌──────────┐ ┌──────────────────┐  │
+│  │ /api/   │ │ /uploads/│ │    /outputs/     │  │
+│  │process  │ │ (static) │ │    (static)      │  │
+│  └────┬────┘ └──────────┘ └──────────────────┘  │
+│       │                                          │
+│  ┌────▼──────────────────────────────────────┐  │
+│  │           Processing Modules               │  │
+│  │  restoration.py  detection.py              │  │
+│  │  recognition.py  enhancement.py            │  │
+│  │  deep_deblur.py  video.py                  │  │
+│  └────────────────────────────────────────────┘  │
+│  ┌────────────────────────────────────────────┐  │
+│  │           Generative Modules               │  │
+│  │  text_to_image.py  image_to_image.py       │  │
+│  │  sketch_to_image.py                        │  │
+│  └────────────────────────────────────────────┘  │
+└─────────────────────────────────────────────────┘
+```
 
-| Technology | Purpose |
+**Request Flow:**
+1. User uploads an image / enters a prompt in the React UI.
+2. Next.js proxies the request to `localhost:8000` via `next.config.ts` rewrites.
+3. Flask receives the file, dispatches to the correct processing/generative module.
+4. The processed file is saved to `static/outputs/` and a URL is returned.
+5. The frontend fetches and displays the result side-by-side with the original.
+
+---
+
+## 4. Tech Stack
+
+### Backend
+| Component | Version / Details |
 |---|---|
-| Python 3.10 | Core programming language |
-| Flask | Backend REST API |
-| Flask-CORS | Cross-origin communication |
-| OpenCV | Image and video processing |
-| NumPy | Numerical computation |
-| Pillow | Image manipulation |
-| PyTorch | Deep learning framework |
-| Hugging Face Diffusers | Generative AI pipelines |
-| Transformers | Transformer-based models |
-| Ultralytics YOLOv8 | Object detection |
+| Python | 3.10 (via Conda) |
+| Flask | latest |
+| Flask-CORS | latest |
+| python-dotenv | latest |
+| OpenCV (`opencv-python`) | latest |
+| NumPy | latest |
+| Pillow | latest |
+| PyTorch + torchvision | latest (CPU or CUDA) |
+| Diffusers (HuggingFace) | latest |
+| Transformers | latest |
+| Accelerate | latest |
+| Safetensors | latest |
+| scikit-image | latest |
+| Ultralytics (YOLOv8) | latest |
 
-## Frontend
-
-| Technology | Purpose |
+### Frontend
+| Component | Version |
 |---|---|
-| Next.js 16 | Frontend framework |
-| React 19 | UI development |
-| TypeScript | Type-safe JavaScript |
-| Tailwind CSS v4 | Styling |
-| Framer Motion | Animations |
-
-## AI & Algorithms
-
-| Area | Algorithms / Models |
-|---|---|
-| Image Restoration | Richardson–Lucy, DeblurGAN-v2 |
-| Denoising | Non-Local Means |
-| Enhancement | CLAHE, Unsharp Masking |
-| Object Detection | YOLOv8 |
-| Image Recognition | CNN, Softmax |
-| Image Evaluation | PSNR, SSIM |
-| Image Generation | Stable Diffusion |
-| Sketch Generation | ControlNet |
-| Text Understanding | CLIP |
-| Surveillance | YOLO, IoU, Temporal Analysis |
+| Next.js | 16.1.6 (React 19) |
+| React | 19.2.3 |
+| Tailwind CSS | v4 |
+| Lucide React | ^0.563 |
+| Framer Motion | ^12 |
+| next-themes | ^0.4.6 |
+| TypeScript | ^5 |
 
 ---
 
-# 📁 Project Structure
+## 5. Directory Structure
 
-```text
-AIVERSE/
+```
+Blur_image_project/
+├── app.py                   # Flask entry point — all API routes
+├── config.py                # Upload/output folder paths, allowed extensions
+├── requirements.txt         # Python dependencies
+├── .env                     # Hugging Face token (HF_TOKEN)
 │
-├── app.py
-├── config.py
-├── requirements.txt
-├── .env
+├── processing/              # Computer vision pipeline modules
+│   ├── restoration.py       # Richardson-Lucy deconvolution, PSF selection
+│   ├── deep_deblur.py       # DeblurGAN-v2 (optional, needs TF)
+│   ├── detection.py         # YOLOv8 object detection
+│   ├── recognition.py       # YOLOv8-cls image classification (top-5)
+│   ├── enhancement.py       # CLAHE + unsharp masking
+│   └── video.py             # Frame-by-frame video restoration
 │
-├── processing/
-│   ├── restoration/
-│   ├── enhancement/
-│   └── evaluation/
+├── generative/              # Diffusion-based generative AI modules
+│   ├── text_to_image.py     # Stable Diffusion text → image
+│   ├── image_to_image.py    # Stable Diffusion img2img
+│   └── sketch_to_image.py   # ControlNet sketch → photorealistic image
 │
-├── generative/
-│   ├── text_to_image/
-│   ├── sketch_to_image/
-│   └── image_to_image/
-│
-├── vision_utils/
-│   ├── detection/
-│   ├── recognition/
-│   ├── counting/
-│   └── surveillance/
-│
-├── models/
-├── trained_model/
-│
+├── vision_utils/            # Shared utilities (file helpers, etc.)
+├── models/                  # Local YOLO model weights (optional)
+├── trained_model/           # DeblurGAN-v2 weights (optional)
 ├── static/
-│   ├── uploads/
-│   └── outputs/
-│
-├── frontend/
+│   ├── uploads/             # Temporary uploaded files
+│   └── outputs/             # All processed / generated outputs
 │
 ├── scripts/
-│   └── dev.ps1
+│   ├── dev.ps1              # Windows PowerShell one-shot launcher
+│   └── dev.sh               # Linux/macOS launcher
 │
-└── docs/
+├── frontend/                # Next.js application
+│   ├── src/app/
+│   │   ├── page.tsx         # Main dashboard page (single-page app)
+│   │   └── globals.css      # Global Tailwind + custom styles
+│   ├── next.config.ts       # API proxy rewrites → :8000
+│   └── package.json         # Frontend dependencies
+│
+└── docs/                    # Additional documentation / presentations
 ```
 
 ---
 
-# ⚙️ Prerequisites
+## 6. Prerequisites
 
-Install the following before running AIVERSE:
+Before you start, make sure the following are installed on your system:
 
-| Requirement | Version |
-|---|---|
-| Python | 3.10+ |
-| Node.js | 18+ |
-| npm | Compatible with installed Node.js |
-| Git | Latest stable |
-| GPU | Optional, NVIDIA CUDA-compatible GPU recommended |
+| Tool | Version | Install Link |
+|---|---|---|
+| **Anaconda / Miniconda** | Any recent | https://www.anaconda.com/download |
+| **Node.js** | 18 LTS or newer | https://nodejs.org |
+| **npm** | Comes with Node | — |
+| **Git** | Any | https://git-scm.com |
 
-For generative AI and video-processing workflows, a GPU is recommended for better performance.
+> **GPU Note:** PyTorch and Diffusers will automatically use a CUDA GPU if available. CPU-only operation works but generative features will be very slow (minutes per image). At least 8 GB RAM is recommended; 16 GB+ preferred.
 
 ---
 
-# 📥 Installation
+## 7. Installation — Step by Step
 
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/anurag-dhondge/aiverse.git
-
-cd aiverse
-```
-
-### 2. Backend Setup
-
-Create a Python virtual environment:
-
-```bash
-python -m venv venv
-```
-
-Activate it on Windows:
+### Step 1 – Clone the Repository
 
 ```powershell
-.\venv\Scripts\Activate.ps1
+git clone <your-repo-url>
+cd Blur_image_project
 ```
 
-Install dependencies:
+---
 
-```bash
+### Step 2 – Create the Conda Environment
+
+The backend requires **Python 3.10** in an isolated Conda environment named `AIVERSE-tf`.
+
+```powershell
+conda create -n AIVERSE-tf python=3.10 -y
+```
+
+> **Why 3.10?** PyTorch, Diffusers, and (optionally) TensorFlow all have stable wheels for Python 3.10. Using 3.11+ may cause binary incompatibilities.
+
+---
+
+### Step 3 – Activate the Environment
+
+```powershell
+conda activate AIVERSE-tf
+```
+
+Verify Python path:
+
+```powershell
+python --version
+# Expected: Python 3.10.x
+```
+
+---
+
+### Step 4 – Install Python Dependencies
+
+With the environment active, install all backend dependencies:
+
+```powershell
 pip install -r requirements.txt
 ```
 
-### 3. Frontend Setup
+This installs:
+- `flask`, `flask-cors`, `python-dotenv`
+- `opencv-python`, `numpy`, `pillow`, `scikit-image`
+- `torch`, `torchvision`
+- `diffusers`, `transformers`, `accelerate`, `safetensors`
+- `ultralytics` (YOLOv8)
 
-Navigate to the frontend directory:
+> **CUDA users:** After the above, reinstall PyTorch with CUDA support:
+> ```powershell
+> pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+> ```
+> Replace `cu121` with your CUDA version (e.g., `cu118` for CUDA 11.8).
 
-```bash
+> **DeblurGAN-v2 (optional):** If you want to use the neural deblurring engine, also install TensorFlow:
+> ```powershell
+> pip install tensorflow
+> ```
+> Then place your trained `.h5` model file inside `trained_model/`.
+
+---
+
+### Step 5 – Set Up Environment Variables
+
+Create a `.env` file in the project root (already exists if you cloned the repo):
+
+```ini
+HF_TOKEN=your_huggingface_token_here
+```
+
+**How to get your Hugging Face token:**
+1. Go to https://huggingface.co/settings/tokens
+2. Click **New token** → give it a name → set role to `read`
+3. Copy the token and paste it into `.env`
+
+> The token is required for the Stable Diffusion generative models to download on first use. Without it, text-to-image and sketch-to-image will fail.
+
+---
+
+### Step 6 – Install Frontend Dependencies
+
+In a separate terminal (or in the same terminal after the conda steps), navigate to the frontend folder and install Node packages:
+
+```powershell
 cd frontend
-```
-
-Install dependencies:
-
-```bash
 npm install
-```
-
-Return to the project root when required:
-
-```bash
 cd ..
 ```
 
+This installs Next.js 16, React 19, Tailwind CSS v4, Lucide, Framer Motion, and all other frontend dependencies into `frontend/node_modules/`.
+
 ---
 
-# ▶️ Running the Application
+## 8. Starting the Application
 
-### Option 1: Start Backend
+### Option A – One-command (Windows PowerShell)
 
-From the project root:
+The project ships with a PowerShell launcher that starts both servers simultaneously and monitors them:
 
-```bash
+```powershell
+.\scripts\dev.ps1
+```
+
+**What it does:**
+1. Validates that the `AIVERSE-tf` Conda environment exists
+2. Launches Flask (`app.py`) on **port 8000** in the background
+3. Launches `npm run dev` (Next.js) on **port 3000** in the background
+4. Watches both processes and reports if either crashes
+5. Cleans up both processes on `Ctrl+C`
+
+**Logs are written to:**
+| Log File | Content |
+|---|---|
+| `backend.windows.log` | Flask stdout |
+| `backend.windows.err.log` | Flask stderr (check here for errors) |
+| `frontend.windows.log` | Next.js stdout |
+| `frontend.windows.err.log` | Next.js stderr |
+
+After a few seconds, open **http://localhost:3000** in your browser.
+
+---
+
+### Option B – Manual (Two Terminals)
+
+If the script doesn't work or you prefer manual control:
+
+**Terminal 1 — Backend (Flask)**
+
+```powershell
+# Activate the conda environment
+conda activate AIVERSE-tf
+
+# From the project root
 python app.py
 ```
 
-Backend development server:
-
-```text
-http://localhost:8000
+Expected output:
+```
+[startup] Warming up text-to-image pipeline...
+ * Running on http://0.0.0.0:8000
 ```
 
-### Option 2: Start Frontend
+**Terminal 2 — Frontend (Next.js)**
 
-From the frontend directory:
-
-```bash
+```powershell
+# From the frontend directory
+cd frontend
 npm run dev
 ```
 
-Frontend development server:
-
-```text
-http://localhost:3000
+Expected output:
+```
+▲ Next.js 16.1.6
+- Local:        http://localhost:3000
+- Ready in ...ms
 ```
 
-### Application URLs
+Open **http://localhost:3000** in your browser.
 
-| Service | URL |
+---
+
+### Startup Sequence Summary
+
+```
+1. conda activate AIVERSE-tf          ← activate Python env
+2. python app.py                       ← start backend on :8000
+3. cd frontend && npm run dev          ← start frontend on :3000
+4. Open http://localhost:3000          ← use the app
+```
+
+> **Important:** Always start the backend **before** the frontend. The Next.js proxy (`next.config.ts`) will fail silently until Flask is reachable on port 8000.
+
+---
+
+## 9. API Reference
+
+All API calls are made to `localhost:8000` (or proxied through `localhost:3000/api/...`).
+
+### `GET /api/health`
+Returns `{ "status": "ok" }`. Use to verify the backend is running.
+
+---
+
+### `GET /api/capabilities`
+Returns which optional features are available.
+
+```json
+{
+  "deblurgan_v2": false
+}
+```
+
+---
+
+### `POST /api/process`
+Main processing endpoint. Accepts `multipart/form-data`.
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `action` | string | ✅ | One of: `restore`, `enhance`, `detect`, `recognize`, `generate_text`, `generate_image`, `sketch_to_image` |
+| `image` | file | Depends | Required for all except `generate_text` |
+| `prompt` | string | Depends | Required for `generate_text`, `generate_image`, `sketch_to_image` |
+
+#### Restore-specific fields
+
+| Field | Type | Default | Description |
+|---|---|---|---|
+| `engine` | string | `rl` | `rl` (Richardson-Lucy) or `deblurgan` |
+| `strength` | string | `medium` | `soft`, `medium`, `strong`, `very_strong` |
+| `blur_type` | string | `auto` | `auto`, `gaussian`, `motion` |
+| `motion_length` | int | `9` | Kernel length for motion blur PSF |
+| `motion_angle` | float | `0.0` | Angle in degrees for motion blur PSF |
+| `enhance_after` | bool | `false` | Apply CLAHE + unsharp mask after RL deconvolution |
+| `denoise_before` | bool | `false` | Apply NLM denoising before RL |
+| `derain_before` | bool | `false` | Apply rain-streak removal before RL |
+| `extra_iters` | int | `0` | Extra RL iterations on top of the preset |
+
+#### Example Response
+
+```json
+{
+  "original": "static/uploads/photo.jpg",
+  "output": "static/outputs/photo_restored_1712345678.jpg",
+  "original_url": "/uploads/photo.jpg",
+  "output_url": "/outputs/photo_restored_1712345678.jpg",
+  "overlay_url": "/outputs/photo_restored_1712345678_diff_overlay.png",
+  "mask_url": "/outputs/photo_restored_1712345678_diff_mask.png"
+}
+```
+
+---
+
+### `POST /api/job/start`
+Starts a long-running generative job (for progress tracking). Returns a `job_id`.
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `action` | string | ✅ | `generate_text` or `sketch_to_image` |
+| `prompt` | string | ✅ | Text prompt |
+| `width` | int | 512 | Output width |
+| `height` | int | 512 | Output height |
+| `steps` | int | 25 | Number of diffusion steps |
+| `image` | file | For sketch | Sketch image file |
+
+---
+
+### `GET /api/job/<job_id>`
+Poll for job status.
+
+```json
+{
+  "job_id": "abc123",
+  "action": "generate_text",
+  "status": "running",
+  "step": 12,
+  "total": 25,
+  "elapsed_s": 8.3,
+  "eta_s": 6.9,
+  "error": null,
+  "output_url": null
+}
+```
+
+`status` values: `queued` → `running` → `done` | `error`
+
+---
+
+### `GET /api/vault`
+Returns a list of all output files sorted by most recently modified.
+
+```json
+[
+  { "name": "photo_restored_1712345678.jpg", "url": "/outputs/photo_restored_1712345678.jpg", "timestamp": 1712345678.123 }
+]
+```
+
+---
+
+### Static File Serving
+
+| Route | Description |
 |---|---|
-| Frontend | http://localhost:3000 |
-| Backend | http://localhost:8000 |
+| `GET /uploads/<filename>` | Serve uploaded input files |
+| `GET /outputs/<filename>` | Serve processed output files |
 
 ---
 
-# 🔌 API Endpoints
+## 10. Configuration
 
-The Flask backend provides REST API endpoints for image processing, detection, generation and surveillance workflows.
+All paths and extension lists are managed in `config.py`:
 
-The following is an endpoint documentation structure; verify the actual route names against `app.py` before using them.
+```python
+BASE_DIR       = os.path.abspath(os.path.dirname(__file__))
+UPLOAD_FOLDER  = os.path.join(BASE_DIR, "static/uploads")
+OUTPUT_FOLDER  = os.path.join(BASE_DIR, "static/outputs")
 
-| System | API Function |
+ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg", "webp", "mp4", "mov", "avi", "mkv", "webm"}
+VIDEO_EXTENSIONS   = {"mp4", "mov", "avi", "mkv", "webm"}
+
+IMAGE_SIZE = (512, 512)   # Base size for generative inference
+```
+
+The Next.js proxy is configured in `frontend/next.config.ts`:
+
+```typescript
+async rewrites() {
+  return [
+    { source: "/api/:path*",     destination: "http://localhost:8000/api/:path*" },
+    { source: "/uploads/:path*", destination: "http://localhost:8000/uploads/:path*" },
+    { source: "/outputs/:path*", destination: "http://localhost:8000/outputs/:path*" },
+  ];
+}
+```
+
+---
+
+## 11. Supported File Formats
+
+| Category | Formats |
 |---|---|
-| Image Restoration | Restore degraded images |
-| Image Enhancement | Enhance image quality |
-| Object Detection | Detect objects in images/videos |
-| Image Recognition | Classify image categories |
-| Smart Reports | Generate PSNR/SSIM reports |
-| Sketch-to-Image | Generate images from sketches |
-| Text-to-Image | Generate images from prompts |
-| Object Counting | Count detected objects |
-| Suspicious Alerts | Analyze suspicious objects and activities |
-| Domain Surveillance | Monitor security, traffic and retail environments |
-
-### Asynchronous Job Processing
-
-```text
-POST /api/job/start
-GET  /api/job/<id>
-```
-
-These routes represent the asynchronous job workflow. Confirm their implementation and request/response formats in the backend before integration.
+| Images (input/output) | `.png`, `.jpg`, `.jpeg`, `.webp` |
+| Videos (input) | `.mp4`, `.mov`, `.avi`, `.mkv`, `.webm` |
 
 ---
 
-# 🔐 Environment Variables
+## 12. Processing Pipeline Details
 
-Create a `.env` file in the project root.
+### Image Restoration (Richardson-Lucy)
 
-Example configuration:
+The core restoration pipeline (`processing/restoration.py`) operates as follows:
 
-```env
-FLASK_ENV=development
-FLASK_DEBUG=True
-```
+1. **Optional derain** — Tophat morphological filter removes rain streaks, followed by `cv2.inpaint`
+2. **Optional NLM denoising** — `cv2.fastNlMeansDenoisingColored` smooths sensor noise
+3. **Auto PSF selection** — Tries 3 Gaussian sigmas × 1 motion kernel at 6 orientations on a downsampled thumbnail; picks the kernel that maximises Laplacian variance after RL
+4. **Richardson-Lucy deconvolution** — Applied per-channel on the Y (luminance) channel of YCrCb to avoid color artifacts
+5. **Optional enhancement** — Edge-preserving detail enhance → unsharp mask → CLAHE on L channel
+6. **Diff overlay** — Generates a JET colormap heatmap showing pixels changed by restoration
 
-Add any model paths, API credentials or configuration values required by your implementation.
+**Strength Presets:**
 
-**Security:** Never commit API keys, passwords, private tokens or sensitive environment variables to GitHub.
+| Strength | RL Iterations | PSF Size | Sigma |
+|---|---|---|---|
+| `soft` | 8 | 7 | 1.0 |
+| `medium` | 12 | 9 | 1.4 |
+| `strong` | 18 | 11 | 1.8 |
+| `very_strong` | Same as strong + extra_iters | 11 | 1.8 |
+
+### Object Detection
+
+Uses **YOLOv8n** (nano) from Ultralytics. Falls back to downloading `yolov8n.pt` if `models/detection/yolov5n.pt` is not present. Draws bounding boxes with label + confidence score.
+
+### Image Recognition
+
+Uses **YOLOv8n-cls** (classification variant). Returns top-5 class predictions with confidence scores. The model file `yolov8n-cls.pt` is auto-downloaded on first use and cached in the project root.
+
+### Enhancement
+
+`processing/enhancement.py` applies a standalone enhancement pass (CLAHE + unsharp masking) without the full RL deconvolution pipeline.
+
+### Video Restoration
+
+`processing/video.py` reads each frame with OpenCV, passes it through `restore_frame_array()` (same RL pipeline), and writes the result to an output video using `cv2.VideoWriter`.
 
 ---
 
-# 🛠️ Troubleshooting
+## 13. Generative AI Details
 
-### Python Dependency Issues
+All generative features use **Hugging Face Diffusers** models downloaded on first use and cached in `~/.cache/huggingface/`. A valid `HF_TOKEN` in `.env` is required.
 
-```bash
-python --version
+### Text-to-Image (`generative/text_to_image.py`)
+- Model: `runwayml/stable-diffusion-v1-5` (or configured equivalent)
+- Lazy-loaded and cached; pre-warmed in a background thread at startup
+- Supports `width`, `height`, `steps`, and a `progress_cb` callback for job tracking
+
+### Image-to-Image (`generative/image_to_image.py`)
+- Stable Diffusion img2img pipeline
+- Takes an uploaded image + text prompt, outputs a transformed image
+
+### Sketch-to-Image (`generative/sketch_to_image.py`)
+- Uses ControlNet (Canny edge conditioning) + Stable Diffusion
+- Lazy-loaded and pre-warmed at startup alongside the text-to-image pipeline
+- Best results with clean, high-contrast line drawings
+
+---
+
+## 14. Troubleshooting
+
+### Backend won't start
+
+**Problem:** `ModuleNotFoundError` when running `python app.py`
+
+**Fix:** Ensure the `AIVERSE-tf` Conda environment is active:
+```powershell
+conda activate AIVERSE-tf
 pip install -r requirements.txt
 ```
 
-Ensure the correct virtual environment is activated.
+---
 
-### Frontend Dependency Issues
+### "AIVERSE-tf env Python not found" when running `dev.ps1`
 
-```bash
-node --version
-npm --version
-npm install
+**Problem:** The script looks for Python at a hardcoded path.
+
+**Fix:** Open `scripts/dev.ps1` and update line 5 to match your actual Conda installation path:
+```powershell
+$EnvPython = "C:\Users\YourUsername\.conda\envs\AIVERSE-tf\python.exe"
 ```
 
-### Backend Connection Issues
-
-- Confirm Flask is running on port 8000.
-- Check frontend API base URL configuration.
-- Verify Flask-CORS configuration.
-- Check browser console and backend terminal logs.
-
-### GPU / CUDA Issues
-
-- Verify NVIDIA GPU availability.
-- Check PyTorch CUDA compatibility.
-- Ensure compatible drivers are installed.
-- Use CPU execution if GPU acceleration is unavailable.
-
-### Large Model Loading
-
-Stable Diffusion and other deep learning models can require significant memory. Use suitable model configurations and consider lower-memory inference settings.
+Find the correct path with:
+```powershell
+conda activate AIVERSE-tf
+where python
+```
 
 ---
 
-# 👥 Team & Credits
+### Frontend shows "Failed to fetch" or blank results
 
-**Project:** AIVERSE – One Platform, Infinite AI Possibilities
+**Problem:** Next.js proxy can't reach backend.
 
-**Institution:** P.E.S. Modern College of Engineering, Pune
-
-**Degree:** B.E. Artificial Intelligence & Machine Learning
-
-**Project Duration:** 12 Months
-
-**Project Team:**
-- Anurag Dhondge – Team Leader
-- Sushant
-- Rudresh
-- Jayraj
-
-**Project Guide:** Prof. Yogita Fatangare
+**Fix:**
+1. Confirm Flask is running: `curl http://localhost:8000/api/health`
+2. Make sure Flask started **before** Next.js
+3. Check `backend.windows.err.log` for Python errors
 
 ---
 
-# 🎯 Project Vision
+### Generative features fail (text-to-image / sketch)
 
-AIVERSE aims to bring multiple AI-powered image intelligence, generative AI and surveillance capabilities into a unified platform.
+**Problem:** HuggingFace model won't download.
 
-Instead of using separate applications for image restoration, enhancement, object detection, image generation, counting and surveillance, users can access these specialized workflows through one integrated interface.
-
-**One Platform • Infinite AI Possibilities**
-
----
-
-## 📌 Project Status
-
-**Under Development 🚧**
-
-New capabilities, model integrations, workflow improvements and performance optimizations are being developed progressively.
+**Fix:**
+1. Ensure `.env` has a valid `HF_TOKEN`
+2. Check internet connectivity
+3. If behind a proxy, set `HTTP_PROXY` / `HTTPS_PROXY` env vars
+4. Check `backend.windows.err.log` for detailed error messages
 
 ---
 
-## 🔗 Connect & Explore
+### YOLO model not found
 
-- **GitHub:** https://github.com/anurag-dhondge
-- **AIVERSE Repository:** https://github.com/anurag-dhondge/aiverse
-- **LinkedIn:** https://linkedin.com/in/anuragd2004
+**Problem:** `FileNotFoundError` for `yolov8n.pt` or `yolov8n-cls.pt`
 
-⭐ If you find this project interesting, consider giving the repository a star!
+**Fix:** These auto-download from Ultralytics on first use. Ensure you have internet access. The `.pt` files are saved to the project root:
+- `yolov8n.pt` — detection model (~6 MB)
+- `yolov8n-cls.pt` — classification model (~5.5 MB)
+
+---
+
+### Port already in use
+
+```powershell
+# Find and kill process on port 8000
+netstat -ano | findstr :8000
+taskkill /PID <PID> /F
+
+# Find and kill process on port 3000
+netstat -ano | findstr :3000
+taskkill /PID <PID> /F
+```
+
+---
+
+### DeblurGAN-v2 reports unavailable
+
+**Problem:** `/api/capabilities` returns `{ "deblurgan_v2": false }`
+
+**Fix:** DeblurGAN-v2 is optional and requires:
+1. TensorFlow installed: `pip install tensorflow`
+2. A trained HDF5 model (`.h5`) placed in the `trained_model/` directory
+3. The model file must be a valid HDF5 file (starts with `\x89HDF` magic bytes)
+
+---
+
+### Frontend build errors (TypeScript)
+
+```powershell
+cd frontend
+npm run lint   # check for lint errors
+npm run build  # check for TypeScript errors
+```
+
+---
+
+## 15. Environment Variables Reference
+
+Create a `.env` file in the **project root** (not inside `frontend/`):
+
+| Variable | Required | Description |
+|---|---|---|
+| `HF_TOKEN` | Yes (for generative AI) | Hugging Face API token for downloading Stable Diffusion models |
+
+Example `.env`:
+```ini
+HF_TOKEN=hf_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+```
+
+---
+
+## Quick Reference Card
+
+```
+# First-time setup
+conda create -n AIVERSE-tf python=3.10 -y
+conda activate AIVERSE-tf
+pip install -r requirements.txt
+cd frontend && npm install && cd ..
+
+# Every time you start
+conda activate AIVERSE-tf
+.\scripts\dev.ps1          # launches both servers
+
+# Manual alternative
+python app.py              # Terminal 1 — backend  :8000
+cd frontend && npm run dev # Terminal 2 — frontend :3000
+
+# Open in browser
+http://localhost:3000
+```
+
+---
+
+*AIVERSE — Built with Flask, Next.js 15, PyTorch, Diffusers, and Ultralytics YOLOv8.*

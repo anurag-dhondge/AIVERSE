@@ -1,0 +1,65 @@
+[startup] Warming up text-to-image pipeline...
+[txt2img] Loading model 'runwayml/stable-diffusion-v1-5' ...
+ * Serving Flask app 'app'
+ * Debug mode: off
+[txt2img] Model ready on device='cpu' in 12.73s
+[startup] Text-to-image pipeline ready.
+[startup] Warming up sketch-to-image pipeline...
+[sketch2img] Loading models base='runwayml/stable-diffusion-v1-5', controlnet='lllyasviel/sd-controlnet-scribble'
+[sketch2img] Pipeline ready on cpu in 13.33s
+[startup] Sketch-to-image pipeline ready.
+[txt2img] Generating: steps=15, size=384x384
+[txt2img] step 0/15  elapsed=85.4s
+[txt2img] step 1/15  elapsed=145.4s
+[txt2img] step 2/15  elapsed=211.9s
+[txt2img] step 3/15  elapsed=273.0s
+[txt2img] step 4/15  elapsed=353.7s
+[txt2img] step 5/15  elapsed=434.8s
+[txt2img] step 6/15  elapsed=518.7s
+[txt2img] step 7/15  elapsed=598.6s
+[txt2img] step 8/15  elapsed=692.1s
+[txt2img] step 9/15  elapsed=791.1s
+[txt2img] step 10/15  elapsed=865.7s
+[txt2img] Generating: steps=15, size=384x384
+[sketch2img] Generating: 384x384, steps=15
+[txt2img] step 11/15  elapsed=933.8s
+[txt2img] step 0/15  elapsed=80.7s
+[txt2img] step 12/15  elapsed=1011.9s
+[txt2img] step 1/15  elapsed=162.8s
+[txt2img] step 13/15  elapsed=1097.5s
+[sketch2img] step 1/15 (eta 0.0s)
+[txt2img] step 2/15  elapsed=249.5s
+[txt2img] step 14/15  elapsed=1183.9s
+[txt2img] step 3/15  elapsed=336.0s
+[sketch2img] step 2/15 (eta 4662.0s)
+[txt2img] step 15/15  elapsed=1273.6s
+[txt2img] step 4/15  elapsed=427.3s
+[txt2img] Inference done in 1366.51s
+[txt2img] Saved -> C:\Users\SMIT CHAUDHARI\OneDrive\Desktop\BackUp Projects\Blur_image_project\static/outputs\generated_3221f8698c0349c5b3d26785c5af332e.png  (save 0.36s, total 1366.89s)
+[txt2img] step 5/15  elapsed=514.1s
+[sketch2img] step 3/15 (eta 3101.7s)
+[txt2img] step 6/15  elapsed=577.0s
+[txt2img] step 7/15  elapsed=639.0s
+[sketch2img] step 4/15 (eta 2337.3s)
+[txt2img] step 8/15  elapsed=701.1s
+[sketch2img] step 5/15 (eta 1907.1s)
+[txt2img] step 9/15  elapsed=766.0s
+[txt2img] step 10/15  elapsed=827.9s
+[sketch2img] step 6/15 (eta 1602.2s)
+[txt2img] step 11/15  elapsed=890.4s
+[txt2img] step 12/15  elapsed=924.5s
+[sketch2img] step 7/15 (eta 1308.5s)
+[txt2img] step 13/15  elapsed=953.2s
+[txt2img] step 14/15  elapsed=981.4s
+[sketch2img] step 8/15 (eta 1057.7s)
+[txt2img] step 15/15  elapsed=1010.4s
+[txt2img] Inference done in 1038.50s
+[txt2img] Saved -> C:\Users\SMIT CHAUDHARI\OneDrive\Desktop\BackUp Projects\Blur_image_project\static/outputs\generated_1cee0dd24f1b445b9600be478197d28c.png  (save 0.08s, total 1038.58s)
+[sketch2img] step 9/15 (eta 857.6s)
+[sketch2img] step 10/15 (eta 673.3s)
+[sketch2img] step 11/15 (eta 519.1s)
+[sketch2img] step 12/15 (eta 387.1s)
+[sketch2img] step 13/15 (eta 273.2s)
+[sketch2img] step 14/15 (eta 172.5s)
+[sketch2img] step 15/15 (eta 82.1s)
+[sketch2img] Saved -> C:\Users\SMIT CHAUDHARI\OneDrive\Desktop\BackUp Projects\Blur_image_project\static/outputs\sketch2img_1775322543.png in 1172.47s
